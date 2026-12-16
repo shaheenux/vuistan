@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vuistan — The Best LMS Management</title>
+<meta name="description" content="Vuistan manages your Virtual University LMS — assignments, quizzes, GBDs, lecture viewing and 100% attendance. Monthly plans from 1000 PKR.">
+<meta name="theme-color" content="#990505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;
+  --red:#990505;
+  --red-soft:#e14b4b;
+  --ink:#111;
+  --muted:#5b5b5b;
+  --line:#e8e6e1;
+  --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--white);
+  color:var(--ink);
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;}
+
+/* ---------- grain ---------- */
+body::before{
+  content:'';
+  position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- logo ---------- */
+.logo{
+  font-family:'Instrument Serif',serif;
+  font-size:30px;
+  letter-spacing:-.02em;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:baseline;
+  line-height:1;
+}
+.logo .l1{color:var(--black);}
+.logo .l2{color:var(--red);}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--black);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+}
+.nav-links{display:flex;gap:30px;align-items:center;}
+.nav-links a{
+  font-size:14.5px;font-weight:500;text-decoration:none;color:var(--ink);
+  position:relative;padding:4px 0;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;right:0;bottom:-2px;height:1.5px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;
+  transition:transform .25s ease;
+}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff;text-decoration:none;
+  font-size:14px;font-weight:600;padding:11px 18px;border-radius:9px;
+  border:1.5px solid var(--red);
+  box-shadow:3px 3px 0 var(--black);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.nav-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--black);}
+@media(max-width:860px){
+  .nav-links{display:none;}
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:15.5px;
+  padding:15px 24px;border-radius:10px;text-decoration:none;
+  border:1.5px solid transparent;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background .2s ease,color .2s ease;
+}
+.btn-primary{background:var(--red);color:#fff;border-color:var(--red);box-shadow:4px 4px 0 var(--black);}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black);}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--black);box-shadow:4px 4px 0 var(--black);}
+.btn-outline:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--black);}
+.btn-light{background:#fff;color:var(--black);border-color:#fff;box-shadow:4px 4px 0 var(--red);}
+.btn-light:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red);}
+
+/* ---------- eyebrow ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Space Mono',monospace;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--black);
+}
+.eyebrow .dot{width:8px;height:8px;background:var(--red);display:inline-block;flex-shrink:0;}
+.eyebrow.light{color:#fff;}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,#e3e3e3 1px,transparent 1px);
+  background-size:26px 26px;opacity:.55;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 92%);
+  mask-image:linear-gradient(to bottom,#000 0%,transparent 92%);
+}
+.hero > .container{position:relative;z-index:1;}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;
+  padding:76px 0 96px;
+}
+.hero h1{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(54px,8vw,96px);
+  line-height:.93;letter-spacing:-.025em;font-weight:400;
+  margin:22px 0 24px;
+}
+.hero h1 .hl{
+  color:var(--red);font-style:italic;position:relative;display:inline-block;
+}
+.hero h1 .hl::after{
+  content:'';position:absolute;left:-2%;right:-2%;bottom:-.14em;height:.32em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M3 12 Q 28 3 52 12 T 101 12 T 150 12 T 197 12' stroke='%23990505' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+}
+.hero-sub{
+  font-size:17.5px;line-height:1.62;color:var(--muted);
+  max-width:480px;margin-bottom:32px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px;}
+.hero-meta{
+  font-family:'Space Mono',monospace;font-size:12.5px;
+  letter-spacing:.06em;color:#666;
+}
+.hero-meta b{color:var(--red);font-weight:400;}
+
+/* hero stack */
+.stack{position:relative;max-width:440px;margin:0 auto;padding:44px 24px;}
+.card-main{
+  background:#fff;border:1.5px solid var(--black);border-radius:18px;
+  padding:30px;box-shadow:8px 8px 0 var(--red);
+  transform:rotate(-1.6deg);position:relative;z-index:2;
+}
+.card-top{display:flex;justify-content:space-between;align-items:center;}
+.card-label{
+  font-family:'Space Mono',monospace;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:#555;
+}
+.card-pill{
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;
+  background:var(--red);color:#fff;padding:4px 9px;border-radius:999px;
+}
+.card-big{
+  font-family:'Instrument Serif',serif;
+  font-size:92px;line-height:.9;letter-spacing:-.03em;
+  color:var(--black);margin:14px 0 6px;
+}
+.card-big .pct{font-size:42px;color:var(--red);vertical-align:top;margin-left:3px;}
+.card-bar{height:8px;background:#eee;border-radius:999px;overflow:hidden;margin:10px 0 16px;}
+.card-bar span{display:block;height:100%;width:100%;background:var(--red);border-radius:999px;}
+.card-foot{
+  display:flex;justify-content:space-between;
+  font-family:'Space Mono',monospace;font-size:11px;color:#666;letter-spacing:.04em;
+}
+.chip{
+  position:absolute;z-index:3;
+  background:#fff;border:1.5px solid var(--black);border-radius:999px;
+  padding:9px 15px;font-family:'Space Mono',monospace;font-size:12px;
+  letter-spacing:.04em;display:flex;align-items:center;gap:7px;
+  box-shadow:3px 3px 0 var(--black);
+}
+.chip span{color:var(--red);font-weight:700;}
+.chip-1{top:6px;right:-6px;transform:rotate(6deg);}
+.chip-2{top:44%;left:-14px;transform:rotate(-6deg);}
+.chip-3{bottom:4px;right:2px;transform:rotate(-3deg);}
+.sticker{
+  position:absolute;bottom:-8px;left:2px;z-index:4;
+  background:var(--red);color:#fff;border-radius:7px;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;
+  padding:9px 13px;line-height:1.25;text-align:center;
+  transform:rotate(-5deg);box-shadow:3px 3px 0 var(--black);
+}
+.sticker span{display:block;font-size:9px;opacity:.82;letter-spacing:.2em;margin-top:2px;}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:44px;padding:52px 0 72px;}
+  .hero-sub{max-width:none;}
+}
+@media(max-width:520px){
+  .card-big{font-size:70px;}
+  .card-main{padding:24px;}
+  .stack{padding:40px 14px;}
+  .chip{font-size:11px;padding:8px 12px;}
+  .chip-2{left:-6px;}
+}
+
+/* ---------- marquee ---------- */
+.marquee{
+  border-top:1.5px solid var(--black);
+  border-bottom:1.5px solid var(--black);
+  overflow:hidden;background:#fff;
+}
+.marquee-track{
+  display:flex;align-items:center;width:max-content;
+  animation:scroll 34s linear infinite;
+  padding:15px 0;
+}
+.mq-item{
+  font-family:'Space Mono',monospace;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:0 20px;white-space:nowrap;
+}
+.sep{width:7px;height:7px;background:var(--red);transform:rotate(45deg);flex-shrink:0;}
+@keyframes scroll{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* ---------- sections ---------- */
+.section{padding:100px 0;scroll-margin-top:72px;}
+.section-head{margin-bottom:52px;}
+.section-head h2{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(38px,5.2vw,58px);
+  line-height:1.04;letter-spacing:-.012em;font-weight:400;
+  margin-top:18px;max-width:720px;
+}
+.section-head h2 em{color:var(--red);font-style:italic;}
+.section-head.center{text-align:center;}
+.section-head.center h2{margin-left:auto;margin-right:auto;}
+
+/* reveal */
+.reveal{opacity:0;translate:0 22px;transition:opacity .75s ease,translate .75s ease;}
+.reveal.in{opacity:1;translate:0 0;}
+
+/* ---------- services ---------- */
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;
+}
+.service{
+  border:1.5px solid var(--black);border-radius:14px;padding:26px 22px;
+  background:#fff;transition:transform .2s ease,box-shadow .2s ease;
+}
+.service:hover{transform:translateY(-5px);box-shadow:6px 6px 0 var(--red);}
+.service-num{
+  font-family:'Space Mono',monospace;font-size:12px;color:var(--red);
+  letter-spacing:.12em;margin-bottom:20px;
+}
+.service h3{
+  font-family:'Instrument Serif',serif;font-size:27px;font-weight:400;
+  line-height:1.1;margin-bottom:9px;
+}
+.service p{font-size:14.5px;color:var(--muted);line-height:1.58;}
+
+/* ---------- pricing ---------- */
+.pricing-grid{
+  display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px;align-items:stretch;
+}
+.price-card{
+  background:#fff;border:1.5px solid var(--black);border-radius:16px;
+  padding:32px 28px;display:flex;flex-direction:column;
+}
+.price-card.featured{
+  background:var(--black);color:#fff;border-color:var(--black);
+  box-shadow:8px 8px 0 var(--red);
+}
+.price-badge{
+  align-self:flex-start;background:var(--red);color:#fff;
+  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;
+  padding:5px 11px;border-radius:999px;margin-bottom:18px;
+}
+.price-label{
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:#666;margin-bottom:16px;
+}
+.price-card.featured .price-label{color:#a8a8a8;}
+.price-amount{
+  font-family:'Instrument Serif',serif;font-size:66px;line-height:1;
+  letter-spacing:-.02em;display:flex;align-items:baseline;gap:7px;
+  margin-bottom:10px;color:var(--black);
+}
+.price-card.featured .price-amount{color:#fff;}
+.price-amount .cur{
+  font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;
+  color:var(--red);opacity:.9;
+}
+.price-card.featured .price-amount .cur{color:var(--red-soft);}
+.price-amount .per{
+  font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.04em;
+  color:#888;
+}
+.price-card.featured .price-amount .per{color:#9a9a9a;}
+.price-desc{
+  font-size:14.5px;line-height:1.58;color:var(--muted);margin-bottom:24px;
+}
+.price-card.featured .price-desc{color:#b6b6b6;}
+.price-list{
+  list-style:none;display:flex;flex-direction:column;gap:13px;
+  margin-bottom:30px;flex:1;
+}
+.price-list li{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:14.5px;line-height:1.45;color:#333;
+}
+.price-list li::before{
+  content:'✓';color:var(--red);font-weight:700;flex-shrink:0;font-size:14px;
+}
+.price-card.featured .price-list li{color:#dcdcdc;}
+.price-card.featured .price-list li::before{color:var(--red-soft);}
+.price-card .btn{width:100%;}
+@media(max-width:900px){
+  .pricing-grid{grid-template-columns:1fr;}
+  .price-card.featured{box-shadow:6px 6px 0 var(--red);}
+}
+
+/* ---------- steps ---------- */
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;
+}
+.steps::before{
+  content:'';position:absolute;top:28px;left:40px;right:40px;
+  border-top:1.5px dashed #ccc;z-index:0;
+}
+.step{position:relative;z-index:1;}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  border:1.5px solid var(--black);background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Instrument Serif',serif;font-size:25px;
+  margin-bottom:20px;
+}
+.step h3{
+  font-family:'Instrument Serif',serif;font-size:25px;font-weight:400;
+  margin-bottom:8px;line-height:1.15;
+}
+.step p{font-size:14.5px;color:var(--muted);line-height:1.58;}
+@media(max-width:780px){
+  .steps{grid-template-columns:1fr;gap:34px;}
+  .steps::before{display:none;}
+}
+
+/* ---------- contact ---------- */
+.contact{background:var(--black);padding:104px 0;scroll-margin-top:72px;}
+.contact h2{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(42px,6.4vw,72px);
+  line-height:.98;letter-spacing:-.015em;font-weight:400;
+  color:#fff;margin:18px 0 22px;
+}
+.contact h2 em{color:var(--red-soft);font-style:italic;}
+.contact-sub{
+  color:#b8b8b8;font-size:17px;line-height:1.62;
+  max-width:540px;margin-bottom:34px;
+}
+.contact-sub a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;}
+.contact .btn-primary{box-shadow:4px 4px 0 #fff;}
+.contact .btn-primary:hover{box-shadow:6px 6px 0 #fff;}
+.btn-ghost-dark{
+  background:transparent;color:#fff;border:1.5px solid #fff;
+}
+.btn-ghost-dark:hover{background:#fff;color:var(--black);}
+
+/* ---------- footer ---------- */
+footer{padding:44px 0;border-top:1px solid #ececec;}
+.footer-inner{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;
+}
+.footer-tag{
+  font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:#777;margin-top:8px;
+}
+.footer-links{display:flex;gap:26px;}
+.footer-links a{
+  font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);
+  border-bottom:1.5px solid transparent;padding-bottom:2px;
+  transition:border-color .2s ease,color .2s ease;
+}
+.footer-links a:hover{border-color:var(--red);color:var(--red);}
+.footer-copy{
+  font-family:'Space Mono',monospace;font-size:11.5px;color:#888;letter-spacing:.04em;
+}
+
+/* ---------- floating whatsapp ---------- */
+.wa-float{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  width:54px;height:54px;border-radius:50%;
+  background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 28px rgba(153,5,5,.38);
+  transition:transform .2s ease;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:28px;height:28px;}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .reveal{opacity:1;translate:0 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top" aria-label="Vuistan home">
+      <span class="l1">Vu</span><span class="l2">istan</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/923300328132" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow"><span class="dot"></span> The Best LMS Management</div>
+        <h1>Your LMS,<br><em class="hl">handled.</em></h1>
+        <p class="hero-sub">
+          Assignments, quizzes, GBDs, lecture viewing and 100% attendance —
+          managed for Virtual University students, all month long.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/923300328132" target="_blank" rel="noopener">
+            Book on WhatsApp
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#pricing">See pricing</a>
+        </div>
+        <div class="hero-meta">
+          <b>@vuistan</b> &nbsp;·&nbsp; <b>0330 0328132</b>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stack">
+          <div class="card-main">
+            <div class="card-top">
+              <span class="card-label">Attendance</span>
+              <span class="card-pill">LIVE</span>
+            </div>
+            <div class="card-big">100<span class="pct">%</span></div>
+            <div class="card-bar"><span></span></div>
+            <div class="card-foot">
+              <span>All semester</span>
+              <span>Auto-managed</span>
+            </div>
+          </div>
+
+          <div class="chip chip-1">Quiz <span>✓</span></div>
+          <div class="chip chip-2">Assignment <span>✓</span></div>
+          <div class="chip chip-3">GBD <span>✓</span></div>
+
+          <div class="sticker">VUISTAN<span>LMS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="mq-item">Assignments</span><span class="sep"></span>
+    <span class="mq-item">Quizzes</span><span class="sep"></span>
+    <span class="mq-item">GBD Solved</span><span class="sep"></span>
+    <span class="mq-item">Lecture Viewing</span><span class="sep"></span>
+    <span class="mq-item">100% Attendance</span><span class="sep"></span>
+    <span class="mq-item">Monthly Plans</span><span class="sep"></span>
+    <span class="mq-item">Assignments</span><span class="sep"></span>
+    <span class="mq-item">Quizzes</span><span class="sep"></span>
+    <span class="mq-item">GBD Solved</span><span class="sep"></span>
+    <span class="mq-item">Lecture Viewing</span><span class="sep"></span>
+    <span class="mq-item">100% Attendance</span><span class="sep"></span>
+    <span class="mq-item">Monthly Plans</span><span class="sep"></span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> What we handle</div>
+      <h2>Five things, <em>fully covered.</em></h2>
+    </div>
+
+    <div class="services-grid">
+      <article class="service reveal">
+        <div class="service-num">01</div>
+        <h3>Assignments</h3>
+        <p>Written, formatted and submitted before the deadline.</p>
+      </article>
+      <article class="service reveal">
+        <div class="service-num">02</div>
+        <h3>Quizzes</h3>
+        <p>Solved on time — no missed attempts, ever.</p>
+      </article>
+      <article class="service reveal">
+        <div class="service-num">03</div>
+        <h3>GBDs</h3>
+        <p>Discussion boards posted and handled for you.</p>
+      </article>
+      <article class="service reveal">
+        <div class="service-num">04</div>
+        <h3>Lecture Viewing</h3>
+        <p>Required lectures watched and marked complete.</p>
+      </article>
+      <article class="service reveal">
+        <div class="service-num">05</div>
+        <h3>Attendance</h3>
+        <p>100% attendance maintained all semester.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing" style="padding-top:20px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> Pricing</div>
+      <h2>Straight numbers. <em>No surprises.</em></h2>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Monthly -->
+      <div class="price-card featured reveal">
+        <span class="price-badge">MOST POPULAR</span>
+        <div class="price-label">Monthly Partner</div>
+        <div class="price-amount">
+          <span class="cur">PKR</span>1000<span class="per">/month</span>
+        </div>
+        <p class="price-desc">Everything handled, every single week.</p>
+        <ul class="price-list">
+          <li>Assignments solved &amp; submitted</li>
+          <li>Quizzes done on time</li>
+          <li>GBDs posted</li>
+          <li>Lecture viewing completed</li>
+          <li>100% attendance maintained</li>
+        </ul>
+        <a class="btn btn-light" href="https://wa.me/923300328132" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </div>
+
+      <!-- Single assignment -->
+      <div class="price-card reveal">
+        <div class="price-label">Single Assignment</div>
+        <div class="price-amount">
+          <span class="cur">PKR</span>500
+        </div>
+        <p class="price-desc">For new students who are not partners yet.</p>
+        <ul class="price-list">
+          <li>Any course, any assignment</li>
+          <li>Submitted before deadline</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/923300328132" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </div>
+
+      <!-- Single quiz -->
+      <div class="price-card reveal">
+        <div class="price-label">Single Quiz</div>
+        <div class="price-amount">
+          <span class="cur">PKR</span>50
+        </div>
+        <p class="price-desc">For new students who are not partners yet.</p>
+        <ul class="price-list">
+          <li>Any course, any quiz</li>
+          <li>Attempted on time</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/923300328132" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how" style="padding-top:20px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> How it works</div>
+      <h2>Four steps. <em>Then you relax.</em></h2>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Message us</h3>
+        <p>WhatsApp 0330 0328132 or DM <b>@vuistan</b> on Instagram.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Share your courses</h3>
+        <p>Send your student ID and the course list for the semester.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>We manage the LMS</h3>
+        <p>Quizzes, assignments, GBDs, lectures and attendance — done.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h3>Stay updated</h3>
+        <p>We confirm everything is submitted and marked complete.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <div class="eyebrow light"><span class="dot"></span> Get started</div>
+      <h2>Ready when <em>you are.</em></h2>
+      <p class="contact-sub">
+        Message us on WhatsApp to book your plan, or follow
+        <a href="https://instagram.com/vuistan" target="_blank" rel="noopener">@vuistan</a>
+        on Instagram for the future of Vuistan.
+      </p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://wa.me/923300328132" target="_blank" rel="noopener">
+          WhatsApp 0330 0328132
+        </a>
+        <a class="btn btn-ghost-dark" href="https://instagram.com/vuistan" target="_blank" rel="noopener">
+          Instagram @vuistan
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="#top" aria-label="Vuistan home">
+        <span class="l1">Vu</span><span class="l2">istan</span>
+      </a>
+      <p class="footer-tag">The Best LMS Management.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://instagram.com/vuistan" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/923300328132" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="footer-copy">© <span id="year"></span> Vuistan</div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a class="wa-float" href="https://wa.me/923300328132" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+  // Current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  (function () {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
